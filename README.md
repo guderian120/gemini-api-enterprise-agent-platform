@@ -103,22 +103,7 @@ sequenceDiagram
     UI-->>User: Show prompt in "Prompt" tab
 ```
 
-### Client initialization and startup
 
-```mermaid
-flowchart TD
-    Start([Container start]) --> Run["streamlit run app.py<br/>--server.port=8080"]
-    Run --> Logging["logging.basicConfig(INFO)<br/>Cloud Logging Client.setup_logging()"]
-    Logging --> Header["Render header & 4 top-level tabs"]
-    Header --> Init{"init_client cached?"}
-    Init -->|no| New["genai.Client(<br/>vertexai=True,<br/>project=GOOGLE_CLOUD_PROJECT,<br/>location=global,<br/>HttpOptions api_version=v1)"]
-    Init -->|yes| Reuse["Reuse cached client"]
-    New --> Story
-    Reuse --> Story
-    Story["Render Story tab"] --> Mktg["Render Marketing Campaign tab"]
-    Mktg --> Video["Render Video Playground tab"]
-    Video --> Image["Render Image Playground tab"]
-```
 
 ## Project structure
 

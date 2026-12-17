@@ -39,14 +39,25 @@ flowchart LR
     Gemini["Gemini model<br/>gemini-3.8-flash"]
     Logging["Cloud Logging<br/>google-cloud-logging"]
 
-    User -->|HTTP| Streamlit
+    User -->|"HTTP"| Streamlit
     Streamlit --> T1 & T2 & T3 & T4
-    T1 & T2 & T3 & T4 --> Utils
-    T3 & T4 -->|gs:// URIs via Part.from_uri / public URLs| GCS
-    Utils -->|generate_content_stream| GenAI
+
+    T1 --> Utils
+    T2 --> Utils
+    T3 --> Utils
+    T4 --> Utils
+
+    T3 -->|"gs:// URIs via Part.from_uri / public URLs"| GCS
+    T4 -->|"gs:// URIs via Part.from_uri / public URLs"| GCS
+
+    Utils -->|"generate_content_stream"| GenAI
     GenAI --> Gemini
-    Streamlit -->|structured logs| Logging
-    T1 & T2 & T3 & T4 -->|logging.info| Logging
+
+    Streamlit -->|"structured logs"| Logging
+    T1 -->|"logging.info"| Logging
+    T2 -->|"logging.info"| Logging
+    T3 -->|"logging.info"| Logging
+    T4 -->|"logging.info"| Logging
 ```
 
 ### Module and dependency structure
